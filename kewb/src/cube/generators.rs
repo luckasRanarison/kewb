@@ -1,7 +1,7 @@
 use crate::constants::{CO_COUNT, CP_COUNT, EO_COUNT, EP_COUNT};
 
 use super::{cubie::CubieCube, index::*};
-use rand::{rngs::ThreadRng, prelude::IndexedRandom, rng, Rng};
+use rand::{rngs::ThreadRng, prelude::IndexedRandom, rng, RngExt};
 
 /// Randomly swaps corner or edges to fix parity.
 fn fix_parity(state: &mut CubieCube, rng: &mut ThreadRng, corners: Vec<usize>, edges: Vec<usize>) {
@@ -13,14 +13,14 @@ fn fix_parity(state: &mut CubieCube, rng: &mut ThreadRng, corners: Vec<usize>, e
 }
 
 fn swap_edges(state: &mut CubieCube, rng: &mut ThreadRng, edges: Vec<usize>) {
-    let pos: Vec<&usize> = edges.choose_multiple(rng, 2).collect();
+    let pos: Vec<&usize> = edges.sample(rng, 2).collect();
     let a = *pos[0];
     let b = *pos[1];
     state.ep.swap(a, b)
 }
 
 fn swap_corners(state: &mut CubieCube, rng: &mut ThreadRng, corners: Vec<usize>) {
-    let pos: Vec<&usize> = corners.choose_multiple(rng, 2).collect();
+    let pos: Vec<&usize> = corners.sample(rng, 2).collect();
     let a = *pos[0];
     let b = *pos[1];
     state.cp.swap(a, b)
